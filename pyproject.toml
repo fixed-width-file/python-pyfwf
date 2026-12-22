@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyfwf"
-version = "1.1.0"
+version = "1.1.1"
 description = "Python library to manipulate fixed width file (FWF)"
 readme = "README.md"
 license = { file = "LICENSE.md" }
@@ -73,3 +73,8 @@ target-version = ["py311", "py312", "py313", "py314"]
 exclude = '''
     (\.fwf$|\.venv)
     '''
+
+[tool.uv]
+# doc8 2.0.0 limita docutils a <=0.21.2, versão com GHSA-c3cf-rq9c-2hg9 e GHSA-v94f-35v7-v735 (issue #57).
+# O doc8 funciona com docutils 0.23.x; remover este override quando o doc8 liberar o limite.
+override-dependencies = ["docutils>=0.23.1"]
